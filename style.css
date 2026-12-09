@@ -1,0 +1,637 @@
+/* ===== Базові налаштування ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== Кольори теми (змінні) ===== */
+/* Світла тема — за замовчуванням */
+:root {
+    --bg: #f4f5f8;            /* фон сторінки */
+    --bg-alt: #ffffff;        /* фон кожної другої секції */
+    --surface: #ffffff;       /* фон карток */
+    --text: #1f2330;          /* основний текст */
+    --text-muted: #6b7080;    /* другорядний текст */
+    --header-bg: #1f2330;     /* шапка і підвал */
+    --header-hover: #3a4054;  /* наведення на пункти меню */
+    --shadow: rgba(0, 0, 0, 0.08);
+    --shadow-hover: rgba(0, 0, 0, 0.14);
+    --to-top-hover: #1f2330;
+    color-scheme: light;      /* світлі смуги прокрутки та елементи браузера */
+}
+
+/* Темна тема — вмикається атрибутом data-theme="dark" на <html> */
+[data-theme="dark"] {
+    --bg: #12141c;
+    --bg-alt: #181b25;
+    --surface: #222634;
+    --text: #e6e8ef;
+    --text-muted: #9aa0b4;
+    --header-bg: #0b0d13;
+    --header-hover: #2a2f40;
+    --shadow: rgba(0, 0, 0, 0.4);
+    --shadow-hover: rgba(0, 0, 0, 0.6);
+    --to-top-hover: #7c5cc4;
+    color-scheme: dark;
+}
+
+html {
+    scroll-behavior: smooth; /* плавний скрол для всієї сторінки */
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+    color: var(--text);
+    background-color: var(--bg);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== Шапка та меню навігації ===== */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--header-bg);
+    color: #ffffff;
+    transition: background-color 0.3s;
+}
+
+.header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    min-height: 64px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.logo {
+    margin-right: auto; /* відсуває меню та кнопки праворуч */
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.nav__link {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.nav__link:hover {
+    background-color: var(--header-hover);
+}
+
+/* Активний пункт меню (секція, яку зараз видно) */
+.nav__link--active,
+.nav__link--active:hover {
+    background-color: #5a3f8c;
+    box-shadow: inset 0 -3px 0 #c4b5fd;
+}
+
+/* ===== Кнопка бургер-меню (видно лише на мобільних) ===== */
+.burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.burger:hover {
+    background-color: var(--header-hover);
+}
+
+.burger__line {
+    display: block;
+    width: 100%;
+    height: 3px;
+    border-radius: 2px;
+    background-color: #ffffff;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Перетворення трьох ліній на хрестик */
+.burger--open .burger__line:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.burger--open .burger__line:nth-child(2) {
+    opacity: 0;
+}
+
+.burger--open .burger__line:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ===== Перемикач теми ===== */
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--header-hover);
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 1;
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.3s;
+}
+
+.theme-toggle:hover {
+    background-color: var(--header-hover);
+    transform: rotate(20deg);
+}
+
+/* У світлій темі показуємо місяць, у темній — сонце */
+.theme-toggle__icon--sun {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle__icon--moon {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle__icon--sun {
+    display: inline;
+}
+
+/* ===== Головний банер ===== */
+.hero {
+    padding: 80px 0;
+    text-align: center;
+    color: #ffffff;
+    background: linear-gradient(135deg, #2b2f45, #5a3f8c);
+}
+
+.hero__title {
+    font-size: 44px;
+    margin-bottom: 16px;
+}
+
+.hero__text {
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* ===== Секції жанрів ===== */
+.genre {
+    padding: 60px 0;
+    scroll-margin-top: 64px; /* щоб заголовок не ховався під липким меню */
+}
+
+.genre:nth-of-type(odd) {
+    background-color: var(--bg-alt);
+    transition: background-color 0.3s;
+}
+
+.genre__title {
+    font-size: 32px;
+    margin-bottom: 30px;
+    padding-left: 14px;
+    border-left: 6px solid var(--accent);
+}
+
+.genre--fantasy { --accent: #3b82f6; }
+.genre--drama   { --accent: #8b5cf6; }
+.genre--comedy  { --accent: #f59e0b; }
+.genre--action  { --accent: #ef4444; }
+
+/* ===== Картки фільмів (flexbox) ===== */
+.cards {
+    display: flex;
+    flex-wrap: wrap;   /* автоматичне перенесення на новий ряд */
+    justify-content: center;
+    gap: 24px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 260px;   /* базова ширина 260px, можуть стискатися на вузьких екранах */
+    max-width: 100%;
+    background-color: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s;
+}
+
+/* Картка відкриває модальне вікно — показуємо, що на неї можна натиснути */
+.card {
+    cursor: pointer;
+}
+
+.card:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px var(--shadow-hover);
+}
+
+/* ----- Анімація появи карток ----- */
+/* Поки картка не з'явилася на екрані — вона прозора */
+.js .card:not(.card--visible) {
+    opacity: 0;
+}
+
+/* Коли script.js додає клас card--visible — картка «виїжджає» знизу.
+   Використано animation, а не transition, щоб не сповільнити ефект наведення. */
+.card--visible {
+    animation: card-reveal 0.6s ease-out backwards;
+}
+
+/* Картки в ряду з'являються по черзі */
+.card--visible:nth-child(2) { animation-delay: 0.1s; }
+.card--visible:nth-child(3) { animation-delay: 0.2s; }
+.card--visible:nth-child(4) { animation-delay: 0.3s; }
+
+@keyframes card-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Для тих, хто вимкнув анімації в системі, — без руху */
+@media (prefers-reduced-motion: reduce) {
+    .card--visible {
+        animation: none;
+    }
+}
+
+.card__poster {
+    position: relative;
+    aspect-ratio: 2 / 3;   /* стандартні пропорції кіно-постера */
+    background-color: var(--accent);
+    overflow: hidden;
+}
+
+.card__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;     /* картинка заповнює блок без спотворень */
+    transition: transform 0.3s;
+}
+
+.card:hover .card__img {
+    transform: scale(1.05);
+}
+
+.card__year {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: var(--accent);
+}
+
+.card__body {
+    padding: 18px;
+}
+
+.card__title {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.card__meta {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.card__text {
+    font-size: 15px;
+}
+
+/* ===== Підвал ===== */
+.footer {
+    padding: 30px 0;
+    color: #ffffff;
+    background-color: var(--header-bg);
+    transition: background-color 0.3s;
+}
+
+.footer .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer__up:hover {
+    text-decoration: underline;
+}
+
+/* ===== Модальне вікно ===== */
+/* Блокуємо прокрутку сторінки, поки вікно відкрите */
+html:has(.modal[open]) {
+    overflow: hidden;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;               /* центрування (скидання * {margin: 0} його прибирає) */
+    width: min(860px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    padding: 0;
+    border: none;
+    border-radius: 16px;
+    overflow: auto;
+    color: var(--text);
+    background-color: var(--surface);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.modal[open] {
+    animation: modal-in 0.3s ease-out;
+}
+
+/* Затемнений фон під вікном */
+.modal::backdrop {
+    background-color: rgba(10, 12, 20, 0.75);
+    backdrop-filter: blur(4px);
+    animation: backdrop-in 0.3s ease-out;
+}
+
+@keyframes modal-in {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes backdrop-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.modal__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    font-size: 28px;
+    line-height: 1;
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.modal__close:hover {
+    background-color: var(--accent);
+}
+
+/* Постер ліворуч, текст праворуч */
+.modal__content {
+    display: flex;
+}
+
+.modal__img {
+    flex: 0 0 300px;
+    width: 300px;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    align-self: flex-start;
+}
+
+.modal__info {
+    flex: 1;
+    padding: 32px 28px;
+}
+
+.modal__genre {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: var(--accent);
+}
+
+.modal__title {
+    margin-bottom: 6px;
+    padding-right: 40px;        /* щоб довга назва не залазила під кнопку × */
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.modal__meta {
+    margin-bottom: 20px;
+    color: var(--text-muted);
+}
+
+/* Список «Країна / Тривалість / У ролях» */
+.details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+    padding: 16px;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    background-color: var(--bg);
+}
+
+.details__row {
+    display: flex;
+    gap: 12px;
+}
+
+.details dt {
+    flex: 0 0 100px;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.details__text {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Для тих, хто вимкнув анімації в системі */
+@media (prefers-reduced-motion: reduce) {
+    .modal[open],
+    .modal::backdrop {
+        animation: none;
+    }
+}
+
+/* ===== Кнопка «нагору» ===== */
+.to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: #5a3f8c;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+
+    /* прихована за замовчуванням */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s, background-color 0.2s;
+}
+
+.to-top--visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.to-top:hover {
+    background-color: var(--to-top-hover);
+}
+
+/* ===== Адаптивність ===== */
+@media (max-width: 768px) {
+    .burger {
+        display: flex;
+    }
+
+    /* Меню ховається і відкривається окремим рядком під шапкою */
+    .nav {
+        display: none;
+        width: 100%;
+        order: 1; /* меню — останнім, під логотипом і кнопками */
+    }
+
+    .nav--open {
+        display: block;
+    }
+
+    .nav__list {
+        flex-direction: column;
+        gap: 4px;
+        padding-bottom: 8px;
+    }
+
+    .nav__link {
+        padding: 12px 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 50px 0;
+    }
+
+    .hero__title {
+        font-size: 32px;
+    }
+
+    .logo {
+        font-size: 17px; /* щоб логотип і дві кнопки вмістилися в один рядок */
+    }
+
+    /* Модальне вікно на телефоні: постер зверху, текст під ним */
+    .modal__content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .modal__img {
+        flex-basis: auto;
+        width: 200px;
+        margin-top: 24px;
+        border-radius: 8px;
+        align-self: center;
+    }
+
+    .modal__info {
+        align-self: stretch;
+        padding: 20px;
+    }
+
+    .modal__title {
+        padding-right: 0;
+        font-size: 24px;
+    }
+
+    .details__row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .details dt {
+        flex-basis: auto;
+    }
+
+    .to-top {
+        right: 16px;
+        bottom: 16px;
+        width: 46px;
+        height: 46px;
+    }
+}
